@@ -20,7 +20,7 @@ class DevicesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create device" do
     assert_difference("Device.count") do
-      post devices_url, params: { device: { name: @device.name, user_id: @device.user_id } }
+      post devices_url, params: { device: { name: @device.name } }
     end
 
     assert_redirected_to device_url(Device.last)
@@ -37,7 +37,7 @@ class DevicesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update device" do
-    patch device_url(@device), params: { device: { name: @device.name, user_id: @device.user_id } }
+    patch device_url(@device), params: { device: { name: @device.name } }
     assert_redirected_to device_url(@device)
   end
 

@@ -17,14 +17,14 @@ class Api::MeasurementsController < ApplicationController
 
   private
     def set_device
-      token=request.headers["Authorization"]&.split(" ")&.last
-      @device=Device.find_by(api_key: token)
+      token = request.headers["Authorization"]&.split(" ")&.last
+      @device = Device.find_by(api_key: token) if token.present?
       unless @device
-        render json: { error: "Incorrect Api token" }, status: :unauthorized and return
+        render json: { error: "Incorrect Api token" }, status: :unauthorized
       end
+    end
 
     def measurement_params
       params.require(:measurement).permit(:temperature, :humidity)
     end
-  end
 end

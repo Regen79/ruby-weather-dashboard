@@ -3,7 +3,9 @@
 one:
   name: MyString
   user: one
+  api_key: test_api_key_one
 
 two:
   name: MyString
   user: two
+  api_key: test_api_key_two

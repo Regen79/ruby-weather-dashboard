@@ -65,6 +65,6 @@ class DevicesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def device_params
-      params.expect(device: [ :name, :user_id ])
+      params.expect(device: [ :name ])
     end
 end
